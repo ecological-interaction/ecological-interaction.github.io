@@ -1,0 +1,23 @@
+%% @title Regional nodes and comparative ecological learning
+%% @description Proposed architecture: one shared design system supports three equivalent illustrative regional nodes. Regional observations and comparative learning feed back into the shared system. No operational nodes or atlas are claimed.
+flowchart TB
+    SYSTEM["Shared Design System<br/>Reusable knowledge, methods and tools."]
+    UNDERSTANDING["Understanding"]
+    INFORMATION["Information"]
+    ANALYSIS["Analysis"]
+    SYNTHESIS["Synthesis"]
+    INTELLIGENCE["Intelligence"]
+    GENERATION["Generation"]
+    NODES["Regional Nodes<br/>Situated research, design and experimentation."]
+    A["Region A<br/>People · Place · Production"]
+    B["Region B<br/>People · Place · Production"]
+    C["Region C<br/>People · Place · Production"]
+    ATLAS["Comparative Atlas<br/>Regional signatures · Ecological analogues<br/>Distributed ecological learning"]
+    FEEDBACK["Feedback and learning"]
+    SYSTEM --> A
+    SYSTEM --> B
+    SYSTEM --> C
+    A --> ATLAS
+    B --> ATLAS
+    C --> ATLAS
+    ATLAS -.-> SYSTEM

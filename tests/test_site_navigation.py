@@ -90,11 +90,16 @@ class SiteNavigationTests(unittest.TestCase):
         article = self.document.all(lambda n: n.tag == 'article')[0]
         headings = article.all(lambda n: n.tag == 'h1')
         self.assertEqual(len(headings), 1)
-        self.assertEqual(headings[0].text(), 'Ecological Interaction')
-        self.assertTrue(has_class(headings[0], 'ei-visually-hidden'))
-        self.assertEqual([n.text() for n in article.all(lambda n: n.tag == 'h2')], ['Research Layers', 'Projects', 'Development'])
-        self.assertIn('Our work is organised into six interconnected research layers.', article.text())
-        self.assertEqual(self.document.all(lambda n: n.tag == 'title')[0].text(), 'Ecological Interaction')
+        self.assertEqual(headings[0].text(), 'Regenerative Design Infrastructure')
+        self.assertFalse(has_class(headings[0], 'ei-visually-hidden'))
+        self.assertEqual([n.text() for n in article.all(lambda n: n.tag == 'h2')], [
+            'The design system', 'Regional Nodes and Distributed Ecological Learning',
+            'People, Place, Production', 'Vision', 'Mission', 'Ambition',
+            'Theory of Change', 'Approach',
+        ])
+        self.assertIn('An open design system for situated ecological technologies.', article.text())
+        self.assertEqual(self.document.all(lambda n: n.tag == 'title')[0].text(),
+                         'Regenerative Design Infrastructure - Ecological Interaction')
 
     def test_section_indexes_and_child_routes_have_no_duplicate_menu_entries(self):
         expected = {

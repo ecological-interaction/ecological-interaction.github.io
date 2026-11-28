@@ -1,0 +1,36 @@
+{
+  "blocks": {
+    "UNDERSTANDING": {
+      "name": "Understanding",
+      "description": "Explore ecological concepts, theoretical approaches, educational resources and research methodologies.",
+      "url": "/understanding/"
+    },
+    "INFORMATION": {
+      "name": "Information",
+      "description": "Access the federated corpus of ecological knowledge, scientific references, observations and data sources.",
+      "url": "/information/"
+    },
+    "ANALYSIS": {
+      "name": "Analysis",
+      "description": "Investigate ecological conditions, patterns and processes through computational, qualitative, quantitative and spatial methods.",
+      "url": null,
+      "capability_url": "/computation/",
+      "capability_label": "Existing computation section"
+    },
+    "SYNTHESIS": {
+      "name": "Synthesis",
+      "description": "Bring different forms of knowledge together to develop interdisciplinary understanding and integrated representations of place.",
+      "url": null
+    },
+    "INTELLIGENCE": {
+      "name": "Intelligence",
+      "description": "Develop the capacity to infer, learn, predict and support decisions in ecological and productive systems.",
+      "url": "/intelligence/"
+    },
+    "GENERATION": {
+      "name": "Generation",
+      "description": "Translate ecological understanding into design propositions, technologies, prototypes and interventions.",
+      "url": "/generation/"
+    }
+  }
+}

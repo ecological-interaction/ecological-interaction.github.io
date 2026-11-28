@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 867" class="ei-story-diagram ei-story-mobile" role="img" aria-labelledby="theory-of-change-mobile-title theory-of-change-mobile-desc">
+<title id="theory-of-change-mobile-title">Theory of Change — a proposed research direction</title><desc id="theory-of-change-mobile-desc">Learn from situated productive traditions, combine with contemporary research and productive capabilities, and develop towards ecologically aligned micro-industries. This is a research ambition to test, not a demonstrated causal chain or a claim that distributed manufacturing is inherently regenerative.</desc>
+<!-- Source SHA-256: 290c6e4eae3b824cf2f8aa7a4ef0fb3b38d0427f2fab3db03a59b713793059e4 -->
+<defs><marker id="theory-of-change-mobile-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="var(--story-edge,#9caebd)"/></marker></defs>
+<g font-family="Roboto, Arial, sans-serif">
+<rect x="32" y="14" width="576" height="230" rx="12" fill="var(--story-warm,#f3e7df)" stroke="var(--story-edge,#9caebd)" stroke-width="1.3"/>
+<text x="320.0" y="51" text-anchor="middle" font-size="18" font-weight="550" fill="var(--story-muted,#5c6c7c)">LEARN FROM</text>
+<text x="320.0" y="92" text-anchor="middle" font-size="26" font-weight="550" fill="var(--story-ink,#293b4c)">Situated productive traditions</text>
+<text x="320.0" y="154" text-anchor="middle" font-size="21" font-weight="400" fill="var(--story-muted,#5c6c7c)">Cottage industries · Crafts</text>
+<text x="320.0" y="182" text-anchor="middle" font-size="21" font-weight="400" fill="var(--story-muted,#5c6c7c)">Vernacular technologies · Local ecological</text>
+<text x="320.0" y="210" text-anchor="middle" font-size="21" font-weight="400" fill="var(--story-muted,#5c6c7c)">knowledge</text>
+<path d="M320.0 249 V280" fill="none" stroke="var(--story-edge,#9caebd)" stroke-width="1.7" marker-end="url(#theory-of-change-mobile-arrow)"/>
+<rect x="32" y="292" width="576" height="230" rx="12" fill="var(--story-blue,#e6eef8)" stroke="var(--story-edge,#9caebd)" stroke-width="1.3"/>
+<text x="320.0" y="329" text-anchor="middle" font-size="18" font-weight="550" fill="var(--story-muted,#5c6c7c)">COMBINE WITH</text>
+<text x="320.0" y="370" text-anchor="middle" font-size="26" font-weight="550" fill="var(--story-ink,#293b4c)">Contemporary research and</text>
+<text x="320.0" y="401" text-anchor="middle" font-size="26" font-weight="550" fill="var(--story-ink,#293b4c)">productive capabilities</text>
+<text x="320.0" y="432" text-anchor="middle" font-size="21" font-weight="400" fill="var(--story-muted,#5c6c7c)">Ecological intelligence · Open design</text>
+<text x="320.0" y="460" text-anchor="middle" font-size="21" font-weight="400" fill="var(--story-muted,#5c6c7c)">Digital fabrication · Distributed manufacturing</text>
+<path d="M320.0 527 V558" fill="none" stroke="var(--story-edge,#9caebd)" stroke-width="1.7" marker-end="url(#theory-of-change-mobile-arrow)"/>
+<rect x="32" y="570" width="576" height="230" rx="12" fill="var(--story-green,#e2f0e7)" stroke="var(--story-edge,#9caebd)" stroke-width="1.3"/>
+<text x="320.0" y="607" text-anchor="middle" font-size="18" font-weight="550" fill="var(--story-muted,#5c6c7c)">DEVELOP TOWARDS</text>
+<text x="320.0" y="648" text-anchor="middle" font-size="26" font-weight="550" fill="var(--story-ink,#293b4c)">Ecologically aligned micro-</text>
+<text x="320.0" y="679" text-anchor="middle" font-size="26" font-weight="550" fill="var(--story-ink,#293b4c)">industries</text>
+<text x="320.0" y="710" text-anchor="middle" font-size="21" font-weight="400" fill="var(--story-muted,#5c6c7c)">Situated technologies · Regional production</text>
+<text x="320.0" y="738" text-anchor="middle" font-size="21" font-weight="400" fill="var(--story-muted,#5c6c7c)">Cooperative infrastructure · Regenerative</text>
+<text x="320.0" y="766" text-anchor="middle" font-size="21" font-weight="400" fill="var(--story-muted,#5c6c7c)">practices</text>
+</g></svg>

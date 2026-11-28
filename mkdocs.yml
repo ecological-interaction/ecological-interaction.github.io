@@ -16,10 +16,12 @@ extra:
   homepage: /
 
 extra_css:
+  - assets/landing/landing.css
   - stylesheets/site.css
   - stylesheets/computation.css
 extra_javascript:
   - javascripts/navigation-accessibility.js
+  - assets/landing/landing.js
 
 hooks:
   - scripts/understanding_publication.py

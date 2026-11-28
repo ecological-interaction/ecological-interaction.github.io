@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 792" class="ei-design-map ei-map-mobile" role="group" aria-labelledby="mobile-map-title mobile-map-desc">
+<title id="mobile-map-title">Six building blocks of an open ecological design system</title>
+<desc id="mobile-map-desc">Equivalent, independently accessible building blocks supported by shared infrastructure. Select a building block to read its description and open an available section. Analysis and Synthesis destinations remain unresolved. Situated Ecological Design is a potential outcome, not a compulsory stage.</desc>
+<!-- Source SHA-256: 8d2948635638d0fc83d73c49fbdce9269a0ceaae0d632ebe7db49bc6dd1bebc3 -->
+<style>.ei-design-map{font-family:Roboto,Arial,sans-serif;color:#273747}.map-card{fill:var(--card,#e7eff8);stroke:var(--edge,#9caebd);stroke-width:1.2}.map-name{fill:var(--ink,#26394a);font-size:27px;font-weight:550}.map-short{fill:var(--muted,#526374);font-size:18px}.map-action{fill:var(--muted,#526374);font-size:13px;letter-spacing:1px}.map-control{cursor:pointer;text-decoration:none;outline:none}.map-control:hover .map-card,.map-control:focus-visible .map-card,.map-control[aria-pressed="true"] .map-card{stroke:var(--focus,#4051b5);stroke-width:3;fill:var(--active,#e7eafb)}.map-control:focus-visible .map-card{stroke-dasharray:7 3}.foundation{fill:var(--foundation,#eef0f2);stroke:var(--edge,#9caebd);stroke-width:1.2}.foundation-name{fill:var(--ink,#26394a);font-size:23px;font-weight:550}.foundation-copy{fill:var(--muted,#526374);font-size:16px}.map-rule{stroke:var(--edge,#9caebd);stroke-width:1;opacity:.55}</style>
+<a class="map-control" href="#block-details" role="button" tabindex="0" data-block="UNDERSTANDING" aria-controls="block-details" aria-pressed="false" aria-label="Understanding. Learn and contextualise. Show description and navigation.">
+<title>Explore ecological concepts, theoretical approaches, educational resources and research methodologies.</title>
+<rect class="map-card" x="12" y="12" width="299" height="142" rx="12" style="--card:#e6eef8"/>
+<text class="map-action" x="34" y="42">BUILDING BLOCK</text>
+<text class="map-name" x="34" y="85">Understanding</text>
+<text class="map-short" x="34" y="120">Learn and contextualise</text>
+</a>
+<a class="map-control" href="#block-details" role="button" tabindex="0" data-block="INFORMATION" aria-controls="block-details" aria-pressed="false" aria-label="Information. Discover and investigate. Show description and navigation.">
+<title>Access the federated corpus of ecological knowledge, scientific references, observations and data sources.</title>
+<rect class="map-card" x="329" y="12" width="299" height="142" rx="12" style="--card:#e2f0e7"/>
+<text class="map-action" x="351" y="42">BUILDING BLOCK</text>
+<text class="map-name" x="351" y="85">Information</text>
+<text class="map-short" x="351" y="120">Discover and investigate</text>
+</a>
+<a class="map-control" href="#block-details" role="button" tabindex="0" data-block="ANALYSIS" aria-controls="block-details" aria-pressed="false" aria-label="Analysis. Examine and compute. Show description and navigation.">
+<title>Investigate ecological conditions, patterns and processes through computational, qualitative, quantitative and spatial methods.</title>
+<rect class="map-card" x="12" y="172" width="299" height="142" rx="12" style="--card:#fff0d8"/>
+<text class="map-action" x="34" y="202">BUILDING BLOCK</text>
+<text class="map-name" x="34" y="245">Analysis</text>
+<text class="map-short" x="34" y="280">Examine and compute</text>
+</a>
+<a class="map-control" href="#block-details" role="button" tabindex="0" data-block="SYNTHESIS" aria-controls="block-details" aria-pressed="false" aria-label="Synthesis. Connect and integrate. Show description and navigation.">
+<title>Bring different forms of knowledge together to develop interdisciplinary understanding and integrated representations of place.</title>
+<rect class="map-card" x="329" y="172" width="299" height="142" rx="12" style="--card:#eee7f5"/>
+<text class="map-action" x="351" y="202">BUILDING BLOCK</text>
+<text class="map-name" x="351" y="245">Synthesis</text>
+<text class="map-short" x="351" y="280">Connect and integrate</text>
+</a>
+<a class="map-control" href="#block-details" role="button" tabindex="0" data-block="INTELLIGENCE" aria-controls="block-details" aria-pressed="false" aria-label="Intelligence. Interpret and anticipate. Show description and navigation.">
+<title>Develop the capacity to infer, learn, predict and support decisions in ecological and productive systems.</title>
+<rect class="map-card" x="12" y="332" width="299" height="142" rx="12" style="--card:#e0eff0"/>
+<text class="map-action" x="34" y="362">BUILDING BLOCK</text>
+<text class="map-name" x="34" y="405">Intelligence</text>
+<text class="map-short" x="34" y="440">Interpret and anticipate</text>
+</a>
+<a class="map-control" href="#block-details" role="button" tabindex="0" data-block="GENERATION" aria-controls="block-details" aria-pressed="false" aria-label="Generation. Design and experiment. Show description and navigation.">
+<title>Translate ecological understanding into design propositions, technologies, prototypes and interventions.</title>
+<rect class="map-card" x="329" y="332" width="299" height="142" rx="12" style="--card:#f3e7df"/>
+<text class="map-action" x="351" y="362">BUILDING BLOCK</text>
+<text class="map-name" x="351" y="405">Generation</text>
+<text class="map-short" x="351" y="440">Design and experiment</text>
+</a>
+<path class="map-rule" d="M12 494 H628"/>
+<a href="/infrastructure/" aria-label="Explore shared research and design infrastructure">
+<rect class="foundation" x="12" y="502" width="616" height="100" rx="12"/>
+<text class="foundation-name" x="34" y="537">Shared Research and Design Infrastructure</text>
+<text class="foundation-copy" x="34" y="564">Open repositories · Research networks · Sensing systems</text>
+<text class="foundation-copy" x="34" y="586">Software and hardware · Data platforms · Interoperability protocols</text>
+</a>
+<path d="M320 614 V650" fill="none" stroke="var(--edge,#9caebd)" stroke-width="1.6"/>
+<path d="M315 644 L320 651 L325 644" fill="none" stroke="var(--edge,#9caebd)" stroke-width="1.6"/>
+<rect x="12" y="664" width="616" height="112" rx="12" fill="var(--foundation,#f2eee8)" stroke="var(--edge,#9caebd)" stroke-width="1.2"/>
+<text class="foundation-name" x="320" y="700" text-anchor="middle">Situated Ecological Design</text>
+<text class="foundation-copy" x="320" y="728" text-anchor="middle">Technologies · Practices</text>
+<text class="foundation-copy" x="320" y="750" text-anchor="middle">Productive systems · Regional applications</text>
+</svg>

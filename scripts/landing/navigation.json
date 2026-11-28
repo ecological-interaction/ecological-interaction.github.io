@@ -1,0 +1,11 @@
+{
+  "infrastructure": "/infrastructure/",
+  "blocks": {
+    "UNDERSTANDING": {"url": "/understanding/"},
+    "INFORMATION": {"url": "/information/"},
+    "ANALYSIS": {"url": null, "capability_url": "/computation/", "capability_label": "Existing computation section"},
+    "SYNTHESIS": {"url": null},
+    "INTELLIGENCE": {"url": "/intelligence/"},
+    "GENERATION": {"url": "/generation/"}
+  }
+}
