@@ -246,6 +246,27 @@ jobs:
           subprocess.run(["git", "-C", source, "checkout", "--detach", data["commit"]], check=True)
           PYTHON
 
+      - name: Retrieve approved Node Atlas commit anonymously
+        env:
+          GIT_TERMINAL_PROMPT: "0"
+          GIT_ASKPASS: /bin/false
+          GIT_CONFIG_NOSYSTEM: "1"
+          GIT_CONFIG_GLOBAL: /dev/null
+        run: |
+          python3 - <<'PYTHON'
+          import json
+          import re
+          import subprocess
+          from pathlib import Path
+          data = json.loads(Path("publications/node-atlas.json").read_text())
+          repository = "https://github.com/ecological-interaction/ecological-node-atlas"
+          if data["repository"] != repository or not re.fullmatch(r"[0-9a-f]{40}", data["commit"]):
+              raise SystemExit("Unexpected Node Atlas source or unapproved commit")
+          source = ".sources/ecological-node-atlas"
+          subprocess.run(["git", "init", "--bare", "--initial-branch=main", source], check=True)
+          subprocess.run(["git", "-C", source, "-c", "credential.helper=", "-c", "core.askPass=", "-c", "http.extraHeader=", "fetch", "--depth=1", "--no-tags", repository + ".git", data["commit"]], check=True)
+          PYTHON
+
       - name: Install uv
         uses: astral-sh/setup-uv@v6
         with:
@@ -259,6 +280,7 @@ jobs:
 
       - name: Test publication import
         env:
+          NODE_ATLAS_SOURCE: ${{ github.workspace }}/.sources/ecological-node-atlas
           UNDERSTANDING_DRAFT_PREVIEW: "0"
           UNDERSTANDING_SOURCE: ${{ github.workspace }}/.sources/ecological-understanding
           EIRKB_SOURCE: ${{ github.workspace }}/.sources/EIRKB
@@ -272,6 +294,7 @@ jobs:
 
       - name: Build website
         env:
+          NODE_ATLAS_SOURCE: ${{ github.workspace }}/.sources/ecological-node-atlas
           UNDERSTANDING_DRAFT_PREVIEW: "0"
           UNDERSTANDING_SOURCE: ${{ github.workspace }}/.sources/ecological-understanding
           EIRKB_SOURCE: ${{ github.workspace }}/.sources/EIRKB

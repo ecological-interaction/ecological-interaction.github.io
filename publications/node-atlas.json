@@ -1,0 +1,96 @@
+{
+  "repository": "https://github.com/ecological-interaction/ecological-node-atlas",
+  "commit": "ceb3a0816d5682de8a188a20b4056c4cc3795f14",
+  "files": [
+    {
+      "source": "docs/assets/regional-atlas/ATTRIBUTION.txt",
+      "page": "assets/regional-atlas/ATTRIBUTION.txt",
+      "sha256": "4e20d2a66adf5ab0dfb73dde19ea5c76bae0967480d6729fe62f51ebe32c4914"
+    },
+    {
+      "source": "docs/assets/regional-atlas/atlas.css",
+      "page": "assets/regional-atlas/atlas.css",
+      "sha256": "d6b5f420162d93f88219c850aefe39db53f29b5991ce635f99dd5788e39373d8"
+    },
+    {
+      "source": "docs/assets/regional-atlas/atlas.js",
+      "page": "assets/regional-atlas/atlas.js",
+      "sha256": "f2f3e4d76008309240718eb1f16074a5ab737682749bce753186a2c185129066"
+    },
+    {
+      "source": "docs/assets/regional-atlas/boundaries/rn-0001/boundary_display.geojson",
+      "page": "assets/regional-atlas/boundaries/rn-0001/boundary_display.geojson",
+      "sha256": "93aa58e9b5bacac8078b886d2184ec7877d901d1b90e48a5e6d861c738c9a9d7"
+    },
+    {
+      "source": "docs/assets/regional-atlas/boundaries/rn-0001/boundary_silhouette-outline.svg",
+      "page": "assets/regional-atlas/boundaries/rn-0001/boundary_silhouette-outline.svg",
+      "sha256": "866f4de5000bfee8c0af624cd9a3dcaaf135c156d51815b129d69d25cf12c56d"
+    },
+    {
+      "source": "docs/assets/regional-atlas/boundaries/rn-0001/boundary_silhouette.svg",
+      "page": "assets/regional-atlas/boundaries/rn-0001/boundary_silhouette.svg",
+      "sha256": "0392007534d5974822b15acb1bed2e87d0c8fbd67813903d195c792f6208d610"
+    },
+    {
+      "source": "docs/assets/regional-atlas/globe.js",
+      "page": "assets/regional-atlas/globe.js",
+      "sha256": "3d608caa69247524aa72f0ead91b5f849e9e2e89ba14c0990dce291e0585c977"
+    },
+    {
+      "source": "docs/assets/regional-atlas/ne_10m_land_display.geojson",
+      "page": "assets/regional-atlas/ne_10m_land_display.geojson",
+      "sha256": "6475f0c9c6448b48bd17dacc3aa9265062e830c54043a6edae7aa78cd803a703"
+    },
+    {
+      "source": "docs/assets/regional-atlas/regional-nodes-and-comparative-atlas.svg",
+      "page": "assets/regional-atlas/regional-nodes-and-comparative-atlas.svg",
+      "sha256": "3a754545b5b112d8abfabcd7b612863373e4bb85a58bca9767f0ad197c08b251"
+    },
+    {
+      "source": "docs/assets/regional-atlas/registry.json",
+      "page": "assets/regional-atlas/registry.json",
+      "sha256": "c9f06302dd07284ca8259dd72e6c4da46ef163506e7f70083a7e12e0ca5b1633"
+    },
+    {
+      "source": "docs/assets/regional-atlas/vendor/LICENSE.txt",
+      "page": "assets/regional-atlas/vendor/LICENSE.txt",
+      "sha256": "ee5fc05a0677eaf69601d2c7db0d9ecd6cc27c3abc1d0733bc9ed34707cf8ef2"
+    },
+    {
+      "source": "docs/assets/regional-atlas/vendor/maplibre-gl.css",
+      "page": "assets/regional-atlas/vendor/maplibre-gl.css",
+      "sha256": "ab1e70d59ec40465bae7e7030da2f3ccf28133fd502e62bd598eefbadfd7a732"
+    },
+    {
+      "source": "docs/assets/regional-atlas/vendor/maplibre-gl.js",
+      "page": "assets/regional-atlas/vendor/maplibre-gl.js",
+      "sha256": "45a9b07a9189ce56054c620a947ccf41e291e58c95e9b61533b740aaa65ee5cb"
+    },
+    {
+      "source": "docs/assets/regional-atlas/vendor/maplibre-gl.js.map",
+      "page": "assets/regional-atlas/vendor/maplibre-gl.js.map",
+      "sha256": "a09ebdfe7d8a259b7c67a470caa2d4e57d31262bc99020ec41983d3325fa9901"
+    },
+    {
+      "source": "docs/index.md",
+      "page": "index.md",
+      "sha256": "1a526986182aa217ed90081984752b67cb091f1edfd53099e3d63b09e9737455"
+    },
+    {
+      "source": "docs/notebooks/rn-0001/index.md",
+      "page": "notebooks/rn-0001/index.md",
+      "sha256": "151fc37f95b7b29fc6eaee8d541cb3b7fe15ec3f8004217887a0f581c621e72f"
+    },
+    {
+      "source": "docs/notebooks/rn-0002/index.md",
+      "page": "notebooks/rn-0002/index.md",
+      "sha256": "56a665421ac5a9f5f28ecf6fafcda96c0a79178b8f7fffcc44199336e2188a77"
+    },
+    {
+      "source": "docs/notebooks/rn-0003/index.md",
+      "page": "notebooks/rn-0003/index.md",
+      "sha256": "5e4cb55eef2330f8cf73ff8e2b8deccc56422c9cf9aa4e9c23677a2b712b1c10"
+    }
+  ]
+}

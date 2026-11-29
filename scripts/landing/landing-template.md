@@ -42,7 +42,7 @@ hide:
 <p>A comparative atlas provides a framework for connecting these regional investigations, identifying ecological analogues, comparing regional signatures and enabling distributed ecological learning. Knowledge generated through individual nodes can contribute back to the shared design system.</p>
 </div>
 <!-- INLINE_REGIONAL_NODES -->
-<p class="ei-figure-note"><a href="assets/landing/regional-nodes.svg">View full-size diagram</a></p>
+<p class="ei-figure-note"><a href="../assets/landing/regional-nodes.svg">View full-size diagram</a></p>
 <p class="ei-figure-note">Proposed research architecture. Region A, Region B and Region C are illustrative; no operational regional network or atlas is claimed.</p>
 </section>
 
@@ -50,7 +50,7 @@ hide:
 <h2 id="people-place-production-title">People, Place, Production</h2>
 <p>Ecological Interaction explores the relationships between people, the places they inhabit and the ways in which they produce.</p>
 <!-- INLINE_PEOPLE_PLACE_PRODUCTION -->
-<p class="ei-figure-note"><a href="assets/landing/people-place-production.svg">View full-size diagram</a></p>
+<p class="ei-figure-note"><a href="../assets/landing/people-place-production.svg">View full-size diagram</a></p>
 <div class="ei-story-intro">
 <p>People bring knowledge, culture, skills and productive capacities. Place provides ecological conditions, resources and situated relationships. Production connects these through design, technology, making and material practices.</p>
 <p>Their intersection provides a conceptual foundation for developing technologies and productive systems that respond to local ecological and cultural conditions.</p>
@@ -70,7 +70,7 @@ hide:
 <p>The research seeks to understand how distributed productive capacities might contribute to regional resilience, appropriate technological development and regenerative relationships between people and local ecologies.</p>
 </div>
 <!-- INLINE_THEORY_OF_CHANGE -->
-<p class="ei-figure-note"><a href="assets/landing/theory-of-change.svg">View full-size diagram</a></p>
+<p class="ei-figure-note"><a href="../assets/landing/theory-of-change.svg">View full-size diagram</a></p>
 <p class="ei-figure-note">A proposed direction to investigate and test through research, design and experimentation. Distributed manufacturing is not inherently regenerative.</p>
 </section>
 

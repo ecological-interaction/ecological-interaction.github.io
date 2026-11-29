@@ -87,7 +87,7 @@ class KnowledgeBasePublicationTests(unittest.TestCase):
         page.file.src_uri='information/index.md';result=p.on_page_markdown(text,page);self.assertTrue(result.startswith(text))
         for name in p.PROJECTS:self.assertIn(f'({name}/index.md)',result)
     def test_navigation_and_anonymous_workflow_preserve_deployment(self):
-        c=yaml.safe_load((p.ROOT/'mkdocs.yml').read_text());info=c['nav'][1]['Information']
+        c=yaml.safe_load((p.ROOT/'mkdocs.yml').read_text());info=next(entry['Information'] for entry in c['nav'] if 'Information' in entry)
         w=yaml.load((p.ROOT/'.github/workflows/deploy.yml').read_text(),Loader=yaml.BaseLoader);self.assertEqual(w['on']['push']['branches'],['main']);steps=w['jobs']['deploy']['steps']
         for name in p.PROJECTS:
             section=next(x[p.PROJECTS[name]['label']] for x in info if isinstance(x,dict) and p.PROJECTS[name]['label'] in x)

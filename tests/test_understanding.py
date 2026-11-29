@@ -125,7 +125,7 @@ class PreviewTests(unittest.TestCase):
     def test_default_mode_imports_pinned_content_and_navigation(self):
         with patch.dict(os.environ, {'UNDERSTANDING_DRAFT_PREVIEW': '0', 'UNDERSTANDING_SOURCE': str(SOURCE)}):
             config = publication.on_config(self.config())
-            self.assertEqual(len(config['nav'][0]['Understanding']), 11)
+            self.assertEqual(len(next(entry['Understanding'] for entry in config['nav'] if 'Understanding' in entry)), 11)
             files = Files([File('understanding/index.md', config['docs_dir'], config['site_dir'], True)])
             generated = publication.on_files(files, config)
             self.assertEqual(sum(f.src_uri == 'understanding/index.md' for f in generated), 1)
@@ -149,7 +149,7 @@ class PreviewTests(unittest.TestCase):
         with patch.dict(os.environ, {'UNDERSTANDING_DRAFT_PREVIEW': '1', 'UNDERSTANDING_SOURCE': str(SOURCE), 'GITHUB_ACTIONS': 'false'}):
             config = publication.on_config(self.config())
             self.assertNotEqual(Path(config.site_dir), ROOT / 'site')
-            nav = config['nav'][0]['Understanding']
+            nav = next(entry['Understanding'] for entry in config['nav'] if 'Understanding' in entry)
             self.assertEqual(len(nav), 11)
             self.assertEqual(nav[0], 'understanding/index.md')
             files = Files([File('understanding/index.md', config['docs_dir'], config['site_dir'], True)])

@@ -31,8 +31,11 @@ hooks:
   - scripts/eii_publication.py
   - scripts/osds_publication.py
   - scripts/knowledge_bases_publication.py
+  - scripts/node_atlas_publication.py
 
 nav:
+  - Node Atlas: index.md
+  - About: about/index.md
   - Understanding: understanding/index.md
   - Information:
       - information/index.md

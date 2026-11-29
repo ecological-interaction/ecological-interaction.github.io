@@ -86,8 +86,10 @@ class SiteNavigationTests(unittest.TestCase):
         top_list = next(n for n in self.nav.children if isinstance(n, Element) and n.tag == 'ul')
         labels = [n.all(lambda child: child.tag == 'a')[0].text().strip()
                   for n in top_list.children if isinstance(n, Element) and n.tag == 'li']
-        self.assertEqual(labels, ['Understanding', 'Information', 'Computation', 'Intelligence', 'Infrastructure', 'Generation'])
-        article = self.document.all(lambda n: n.tag == 'article')[0]
+        self.assertEqual(labels, ['Node Atlas', 'About', 'Understanding', 'Information', 'Computation', 'Intelligence', 'Infrastructure', 'Generation'])
+        about = Document((self.site / 'about/index.html').read_text()).root
+        self.assertEqual(self.document.all(lambda n: n.tag == 'h1')[0].text(), 'Ecological Node Atlas')
+        article = about.all(lambda n: n.tag == 'article')[0]
         headings = article.all(lambda n: n.tag == 'h1')
         self.assertEqual(len(headings), 1)
         self.assertEqual(headings[0].text(), 'Regenerative Design Infrastructure')
@@ -98,7 +100,7 @@ class SiteNavigationTests(unittest.TestCase):
             'Theory of Change', 'Approach',
         ])
         self.assertIn('An open design system for situated ecological technologies.', article.text())
-        self.assertEqual(self.document.all(lambda n: n.tag == 'title')[0].text(),
+        self.assertEqual(about.all(lambda n: n.tag == 'title')[0].text(),
                          'Regenerative Design Infrastructure - Ecological Interaction')
 
     def test_section_indexes_and_child_routes_have_no_duplicate_menu_entries(self):

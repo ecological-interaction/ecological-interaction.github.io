@@ -83,3 +83,10 @@
   border-radius: .25rem;
 }
 .eu-catalogue-notice p { margin-bottom: 0; }
+
+/* Primary website pages precede the unchanged six-layer system. */
+.md-nav--primary > .md-nav__list > .md-nav__item:nth-child(3){border-top:1px solid var(--md-default-fg-color--lightest);margin-top:.65rem;padding-top:.65rem}
+.md-nav--primary > .md-nav__list > .md-nav__item:first-child::before,
+.md-nav--primary > .md-nav__list > .md-nav__item:nth-child(3)::before{display:block;padding:.3rem .6rem;font-size:.6rem;color:var(--md-default-fg-color--light);font-weight:500}
+.md-nav--primary > .md-nav__list > .md-nav__item:first-child::before{content:"Primary website pages"}
+.md-nav--primary > .md-nav__list > .md-nav__item:nth-child(3)::before{content:"Ecological Interaction system"}

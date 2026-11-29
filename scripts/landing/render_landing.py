@@ -59,7 +59,7 @@ def main():
  source=source.replace('<!-- INLINE_FOUNDATION -->',fragment(False,True)+fragment(True,True))
  for name in ['regional-nodes','people-place-production','theory-of-change']:
   source=source.replace('<!-- INLINE_'+name.upper().replace('-','_')+' -->',(ASSETS/(name+'.svg')).read_text()+(ASSETS/(name+'-mobile.svg')).read_text())
- (REPOSITORY/'docs/index.md').write_text(source)
+ (REPOSITORY/'docs/about/index.md').write_text(source)
  data={'blocks':{}}
  text=(ROOT/'design-system.mmd').read_text();labels=dict(re.findall(r'^\s*(\w+)\["([^"\n]+)"\]',text,re.M));desc=dict(re.findall(r'^%% @description (\w+) (.+)$',text,re.M))
  for key,label in labels.items():data['blocks'][key]={'name':label.split('<br/>')[0],'description':desc[key],**nav['blocks'][key]}
