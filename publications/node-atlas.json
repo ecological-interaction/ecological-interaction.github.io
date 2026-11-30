@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/ecological-interaction/ecological-node-atlas",
-  "commit": "ceb3a0816d5682de8a188a20b4056c4cc3795f14",
+  "commit": "ec6df51206ef954d89558adcd5ae7bdc4ec9480e",
   "files": [
     {
       "source": "docs/assets/regional-atlas/ATTRIBUTION.txt",
@@ -10,12 +10,12 @@
     {
       "source": "docs/assets/regional-atlas/atlas.css",
       "page": "assets/regional-atlas/atlas.css",
-      "sha256": "d6b5f420162d93f88219c850aefe39db53f29b5991ce635f99dd5788e39373d8"
+      "sha256": "be27dac88eac78a976d6b29c50ecdf18d801cd722f89a8eeccd14d6e1a72839f"
     },
     {
       "source": "docs/assets/regional-atlas/atlas.js",
       "page": "assets/regional-atlas/atlas.js",
-      "sha256": "f2f3e4d76008309240718eb1f16074a5ab737682749bce753186a2c185129066"
+      "sha256": "bd3876e5acb5c6e653d52e532c766a54dbf71d7e740ea11cc47086b5904d0f15"
     },
     {
       "source": "docs/assets/regional-atlas/boundaries/rn-0001/boundary_display.geojson",
@@ -75,7 +75,7 @@
     {
       "source": "docs/index.md",
       "page": "index.md",
-      "sha256": "1a526986182aa217ed90081984752b67cb091f1edfd53099e3d63b09e9737455"
+      "sha256": "4d3481120012944a2699f1a25c8b0cb76274b1205eb3cf0da460291ceb3edbcb"
     },
     {
       "source": "docs/notebooks/rn-0001/index.md",
