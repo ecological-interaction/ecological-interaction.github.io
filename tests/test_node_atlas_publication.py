@@ -5,6 +5,7 @@ import math
 import os
 from pathlib import Path
 import unittest
+import xml.etree.ElementTree as ET
 from unittest.mock import patch
 
 from mkdocs.config import load_config
@@ -85,24 +86,63 @@ class NodeAtlasPublicationTests(unittest.TestCase):
             self.assertIn('OpenStreetMap contributors', content[name].decode())
             self.assertIn('ODbL 1.0', content[name].decode())
 
-    def test_douro_stays_placeholder_and_no_restricted_assets_are_allowed(self):
+    def test_douro_boundary_and_optional_reference_map_are_complete(self):
         content = self.contents()
+        prefix = 'assets/regional-atlas/boundaries/rn-0003/'
+        self.assertEqual({name.removeprefix(prefix) for name in content if name.startswith(prefix)}, {
+            'DATA-LICENCE.txt', 'boundary_display.geojson', 'boundary_silhouette-outline.svg',
+            'boundary_silhouette.svg', 'provenance.json', 'regional-reference-map.svg',
+        })
         node = next(n for n in json.loads(content['assets/regional-atlas/registry.json'])['nodes']
                     if n['id'] == 'RN-0003')
-        for boundary in node['boundaries']:
+        boundary = next(b for b in node['boundaries'] if b['id'] == node['primaryBoundaryId'])
+        geometry = json.loads(content[prefix + 'boundary_display.geojson'])['features'][0]['geometry']
+        self.assertEqual(geometry['type'], 'MultiPolygon')
+        self.assertEqual(len(geometry['coordinates']), 2)
+        points = []
+        for polygon in geometry['coordinates']:
+            for ring in polygon:
+                self.assertGreaterEqual(len(ring), 4)
+                self.assertEqual(ring[0], ring[-1])
+                for x, y in ring:
+                    self.assertTrue(math.isfinite(x) and math.isfinite(y))
+                    self.assertTrue(-180 <= x <= 180 and -90 <= y <= 90)
+                    points.append((x, y))
+        bounds = [min(x for x, y in points), min(y for x, y in points),
+                  max(x for x, y in points), max(y for x, y in points)]
+        self.assertEqual(boundary['bounds'], bounds)
+        provenance = json.loads(content[prefix + 'provenance.json'])
+        self.assertEqual(provenance['validation']['bbox'], bounds)
+        self.assertEqual(provenance['PDOid'], 'PDO-PT-A1539')
+        self.assertEqual(provenance['licence'], 'CC0 1.0 Universal')
+        self.assertEqual(provenance['reference_map']['river_licence'], 'Public domain')
+        notice = content[prefix + 'DATA-LICENCE.txt'].decode()
+        self.assertIn('https://creativecommons.org/publicdomain/zero/1.0/', notice)
+        self.assertIn('https://www.naturalearthdata.com/about/terms-of-use/', notice)
+        self.assertEqual(node['referenceMap']['path'], 'boundaries/rn-0003/regional-reference-map.svg')
+        svg = content[prefix + 'regional-reference-map.svg'].decode()
+        root = ET.fromstring(svg)
+        self.assertIsNotNone(root.find('{http://www.w3.org/2000/svg}title'))
+        for label in ['Baixo Corgo', 'Cima Corgo', 'Douro Superior', 'internal subregion limits are not mapped']:
+            self.assertIn(label, svg)
+        # Contextual watershed and UNESCO candidates still have no supplied geometries.
+        for boundary in node['boundaries'][1:]:
             self.assertIsNone(boundary['geojsonPath'])
             self.assertIsNone(boundary['silhouettePath'])
+
+    def test_no_restricted_or_unreviewed_geographical_assets_are_published(self):
+        content = self.contents()
         for name in content:
-            self.assertNotIn('boundaries/rn-0003/', name)
             self.assertNotIn('research-only', name)
             self.assertNotIn('ivdp', name.lower())
+            self.assertNotIn(Path(name).suffix.lower(), {'.shp', '.shx', '.dbf', '.prj', '.zip', '.gpkg'})
         self.assertNotIn('Local research preview', content['index.md'].decode())
 
     def test_manifest_rejects_extra_or_substituted_geographical_assets(self):
         for mode in ['extra', 'substituted']:
             data = json.loads(json.dumps(self.data))
-            restricted = dict(data['files'][0], source='docs/assets/regional-atlas/boundaries/rn-0003/boundary_display.geojson',
-                              page='assets/regional-atlas/boundaries/rn-0003/boundary_display.geojson')
+            restricted = dict(data['files'][0], source='docs/assets/regional-atlas/research-only/ivdp.geojson',
+                              page='assets/regional-atlas/research-only/ivdp.geojson')
             if mode == 'extra':
                 data['files'].append(restricted)
             else:

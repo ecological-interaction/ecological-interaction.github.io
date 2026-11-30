@@ -2,6 +2,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 import hashlib
+import json
 import os
 import re
 import shutil
@@ -102,6 +103,28 @@ class SiteNavigationTests(unittest.TestCase):
         self.assertIn('An open design system for situated ecological technologies.', article.text())
         self.assertEqual(about.all(lambda n: n.tag == 'title')[0].text(),
                          'Regenerative Design Infrastructure - Ecological Interaction')
+
+    def test_all_regional_boundaries_and_optional_reference_map_resolve(self):
+        base = self.site / 'assets/regional-atlas'
+        registry = json.loads((base / 'registry.json').read_text())
+        self.assertEqual([n['id'] for n in registry['nodes']], ['RN-0001', 'RN-0002', 'RN-0003'])
+        for node in registry['nodes']:
+            boundary = next(b for b in node['boundaries'] if b['id'] == node['primaryBoundaryId'])
+            for key in ['geojsonPath', 'silhouettePath']:
+                self.assertTrue((base / boundary[key]).is_file(), (node['id'], key))
+            self.assertTrue((base / boundary['silhouettePath'].replace('.svg', '-outline.svg')).is_file())
+            self.assertTrue((self.site / node['notebook'] / 'index.html').is_file())
+            if node['id'] != 'RN-0003':
+                self.assertNotIn('referenceMap', node)
+                continue
+            reference = node['referenceMap']
+            self.assertTrue((base / reference['path']).is_file())
+            self.assertTrue((base / reference['licencePath']).is_file())
+            self.assertIn('internal limits are not mapped', reference['caption'])
+        article = self.document.all(lambda n: n.tag == 'article')[0]
+        self.assertIn('OpenStreetMap contributors', article.text())
+        self.assertIn('Candiago et al. (2022), CC0', article.text())
+        self.assertIn('Natural Earth, public domain', article.text())
 
     def test_section_indexes_and_child_routes_have_no_duplicate_menu_entries(self):
         expected = {
