@@ -1,5 +1,6 @@
 """Ensure the Atlas is pinned, verbatim and fails closed without touching its source."""
 import importlib.util
+import hashlib
 import json
 import math
 import os
@@ -52,6 +53,7 @@ class NodeAtlasPublicationTests(unittest.TestCase):
         self.assertEqual({name.removeprefix(prefix) for name in content if name.startswith(prefix)}, {
             'DATA-LICENCE.txt', 'boundary_display.geojson', 'boundary_silhouette-outline.svg',
             'boundary_silhouette.svg', 'provenance.json',
+            'reference-map-data.geojson', 'regional-reference-map.svg',
         })
         geometry = json.loads(content[prefix + 'boundary_display.geojson'])['features'][0]['geometry']
         self.assertEqual(geometry['type'], 'MultiPolygon')
@@ -129,6 +131,41 @@ class NodeAtlasPublicationTests(unittest.TestCase):
         for boundary in node['boundaries'][1:]:
             self.assertIsNone(boundary['geojsonPath'])
             self.assertIsNone(boundary['silhouettePath'])
+
+    def test_reference_maps_and_licensing_records_cover_all_three_regions(self):
+        content = self.contents()
+        registry = json.loads(content['assets/regional-atlas/registry.json'])
+        for node in registry['nodes']:
+            reference = node['referenceMap']
+            svg = ET.fromstring(content['assets/regional-atlas/' + reference['path']])
+            self.assertEqual(svg.get('viewBox'), '0 0 1000 650')
+            self.assertIsNotNone(svg.find('{http://www.w3.org/2000/svg}title'))
+            self.assertFalse(any(e.tag.endswith('script') or e.tag.endswith('image') for e in svg.iter()))
+            notice = content['assets/regional-atlas/' + reference['licencePath']].decode()
+            self.assertTrue(notice.strip())
+        base = 'assets/regional-atlas/boundaries/'
+        ebre = json.loads(content[base + 'rn-0001/provenance.json'])['reference_map']
+        self.assertEqual(ebre['wikidata_licence'], 'CC0-1.0')
+        self.assertEqual(ebre['natural_earth_licence'], 'Public domain')
+        self.assertIn('Fuente: © Ministerio', content[base + 'rn-0001/DATA-LICENCE.txt'].decode())
+        for region, count in [('rn-0001', 8), ('rn-0002', 22)]:
+            data = json.loads(content[base + region + '/reference-map-data.geojson'])
+            self.assertEqual(data['type'], 'FeatureCollection')
+            self.assertEqual(len(data['features']), count)
+            self.assertTrue(all(f['geometry'] for f in data['features']))
+        notice = content[base + 'rn-0002/DATA-LICENCE.txt'].decode()
+        self.assertIn('reference-map-data.geojson', notice)
+        self.assertIn('share-alike', notice)
+
+    def test_regional_signatures_are_verbatim_and_in_the_approved_position(self):
+        home = self.contents()['index.md'].decode()
+        heading = '### Regional Signatures — Living Archives of Place'
+        self.assertEqual(home.count(heading), 1)
+        section = home.split(heading + '\n', 1)[1].split('### Distributed Course', 1)[0].strip()
+        self.assertEqual(len(section.split('\n\n')), 8)
+        self.assertEqual(hashlib.sha256(section.encode()).hexdigest(), 'a96fab39d9da9732550a9eaab8b36930f3f46020bb287bc141528b07bc5d3419')
+        self.assertLess(home.index('### Regional Research Notebooks'), home.index(heading))
+        self.assertLess(home.index(heading), home.index('### Distributed Course'))
 
     def test_no_restricted_or_unreviewed_geographical_assets_are_published(self):
         content = self.contents()

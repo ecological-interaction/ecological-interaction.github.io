@@ -114,13 +114,12 @@ class SiteNavigationTests(unittest.TestCase):
                 self.assertTrue((base / boundary[key]).is_file(), (node['id'], key))
             self.assertTrue((base / boundary['silhouettePath'].replace('.svg', '-outline.svg')).is_file())
             self.assertTrue((self.site / node['notebook'] / 'index.html').is_file())
-            if node['id'] != 'RN-0003':
-                self.assertNotIn('referenceMap', node)
-                continue
             reference = node['referenceMap']
             self.assertTrue((base / reference['path']).is_file())
             self.assertTrue((base / reference['licencePath']).is_file())
-            self.assertIn('internal limits are not mapped', reference['caption'])
+            self.assertEqual((reference['width'], reference['height']), (1000, 650))
+            if node['id'] == 'RN-0003':
+                self.assertIn('internal limits are not mapped', reference['caption'])
         article = self.document.all(lambda n: n.tag == 'article')[0]
         self.assertIn('OpenStreetMap contributors', article.text())
         self.assertIn('Candiago et al. (2022), CC0', article.text())

@@ -1,11 +1,11 @@
 {
   "repository": "https://github.com/ecological-interaction/ecological-node-atlas",
-  "commit": "5dc9d7808585b8e82e6b24d76fca96e306a111b5",
+  "commit": "27f9362510d107c2d0604c81c503dfa52fbda265",
   "files": [
     {
       "source": "docs/assets/regional-atlas/ATTRIBUTION.txt",
       "page": "assets/regional-atlas/ATTRIBUTION.txt",
-      "sha256": "9aa6a65c8c3decda1829cf898140e1ea10780af3b71dad24bb5eee861509ddfd"
+      "sha256": "b53527f0f572f028fd5cfdaf4372a2af50726d98dad9d4ca1a956248836faca6"
     },
     {
       "source": "docs/assets/regional-atlas/atlas.css",
@@ -16,6 +16,11 @@
       "source": "docs/assets/regional-atlas/atlas.js",
       "page": "assets/regional-atlas/atlas.js",
       "sha256": "3af8a07cf476e68e690c1b2ec4f7428ce1669b6770182d1560269c3269e3c7d6"
+    },
+    {
+      "source": "docs/assets/regional-atlas/boundaries/rn-0001/DATA-LICENCE.txt",
+      "page": "assets/regional-atlas/boundaries/rn-0001/DATA-LICENCE.txt",
+      "sha256": "6a7ef92ea3fdcd9a564b599f77ac1e8276e1a6cac4eb2097dc1417e00f008321"
     },
     {
       "source": "docs/assets/regional-atlas/boundaries/rn-0001/boundary_display.geojson",
@@ -33,9 +38,24 @@
       "sha256": "0392007534d5974822b15acb1bed2e87d0c8fbd67813903d195c792f6208d610"
     },
     {
+      "source": "docs/assets/regional-atlas/boundaries/rn-0001/provenance.json",
+      "page": "assets/regional-atlas/boundaries/rn-0001/provenance.json",
+      "sha256": "75061f91d3d72edb2ff0b3402002afc371c37b7de64cd75d1afaadf436e9e65a"
+    },
+    {
+      "source": "docs/assets/regional-atlas/boundaries/rn-0001/reference-map-data.geojson",
+      "page": "assets/regional-atlas/boundaries/rn-0001/reference-map-data.geojson",
+      "sha256": "cff9ef24a419809d473b00a6ffed0b1fa01d60f72bdbeb0241ecfdb792f6bb4d"
+    },
+    {
+      "source": "docs/assets/regional-atlas/boundaries/rn-0001/regional-reference-map.svg",
+      "page": "assets/regional-atlas/boundaries/rn-0001/regional-reference-map.svg",
+      "sha256": "82b20954d103e2ae9e2a3b29b5cd07387632cb39afcb1ef027fd9d23cec428ff"
+    },
+    {
       "source": "docs/assets/regional-atlas/boundaries/rn-0002/DATA-LICENCE.txt",
       "page": "assets/regional-atlas/boundaries/rn-0002/DATA-LICENCE.txt",
-      "sha256": "fc1d332cbf262612a150bbbf513d1cd7786365dbcd4fc8e1c14333b1668f84a6"
+      "sha256": "94832c9f8ff1ba17f3c89cce20a9b0ffc867e308a90cab2b0651573688038353"
     },
     {
       "source": "docs/assets/regional-atlas/boundaries/rn-0002/boundary_display.geojson",
@@ -55,7 +75,17 @@
     {
       "source": "docs/assets/regional-atlas/boundaries/rn-0002/provenance.json",
       "page": "assets/regional-atlas/boundaries/rn-0002/provenance.json",
-      "sha256": "92dab6c75bbcab4886328423ac16f7da00ff517e2da56c8ca2fe04b52675035f"
+      "sha256": "ebb5f1b9d047996799229612b308538576a43c6597623ef02dc16b522bddd2ad"
+    },
+    {
+      "source": "docs/assets/regional-atlas/boundaries/rn-0002/reference-map-data.geojson",
+      "page": "assets/regional-atlas/boundaries/rn-0002/reference-map-data.geojson",
+      "sha256": "9266d4df9b8981c68a966a5bf1af0c8698017416a4d28d4c6e1235d3a18a9853"
+    },
+    {
+      "source": "docs/assets/regional-atlas/boundaries/rn-0002/regional-reference-map.svg",
+      "page": "assets/regional-atlas/boundaries/rn-0002/regional-reference-map.svg",
+      "sha256": "d240b0f8c67a6c94bc096fa7fa880a753e05e7689dfb090dda0fa807692da077"
     },
     {
       "source": "docs/assets/regional-atlas/boundaries/rn-0003/DATA-LICENCE.txt",
@@ -105,7 +135,7 @@
     {
       "source": "docs/assets/regional-atlas/registry.json",
       "page": "assets/regional-atlas/registry.json",
-      "sha256": "293f8f22dfc929e5f242026717d8cc50eeb573e14cc10049f4f20870eb54754f"
+      "sha256": "133421e639ef3f9e89404664cdc6b5f4cf56aa68bd8bfd89fc7c56acb7025eff"
     },
     {
       "source": "docs/assets/regional-atlas/vendor/LICENSE.txt",
@@ -130,7 +160,7 @@
     {
       "source": "docs/index.md",
       "page": "index.md",
-      "sha256": "4e35aa89ff6e4c98f89858c40743b7e461b0804c4ba51534d8957d55a1190e3b"
+      "sha256": "89cafe00316cb4d008a49b459fd22f3888ff492cc13b02e57925ce279632023b"
     },
     {
       "source": "docs/notebooks/rn-0001/index.md",
