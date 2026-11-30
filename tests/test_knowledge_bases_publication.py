@@ -88,13 +88,13 @@ class KnowledgeBasePublicationTests(unittest.TestCase):
         for name in p.PROJECTS:self.assertIn(f'({name}/index.md)',result)
     def test_navigation_and_anonymous_workflow_preserve_deployment(self):
         c=yaml.safe_load((p.ROOT/'mkdocs.yml').read_text());info=next(entry['Information'] for entry in c['nav'] if 'Information' in entry)
-        w=yaml.load((p.ROOT/'.github/workflows/deploy.yml').read_text(),Loader=yaml.BaseLoader);self.assertEqual(w['on']['push']['branches'],['main']);steps=w['jobs']['deploy']['steps']
+        w=yaml.load((p.ROOT/'.github/workflows/deploy.yml').read_text(),Loader=yaml.BaseLoader);self.assertEqual(w['on']['push']['branches'],['main']);steps=w['jobs']['build']['steps']
         for name in p.PROJECTS:
             section=next(x[p.PROJECTS[name]['label']] for x in info if isinstance(x,dict) and p.PROJECTS[name]['label'] in x)
             self.assertEqual(section,[f'information/{name}/index.md',{'Scientific Reference':f'information/{name}/scientific-reference-register.md'}])
             fetch=next(s for s in steps if s.get('name')==f'Retrieve approved {name} commit anonymously');self.assertEqual(fetch['env']['GIT_CONFIG_GLOBAL'],'/dev/null');self.assertEqual(fetch['env']['GIT_TERMINAL_PROMPT'],'0');self.assertIn('"credential.helper="',fetch['run']);self.assertIn('"--depth=1"',fetch['run'])
             for stepname in ['Test publication import','Build website']:self.assertIn(name+'_SOURCE',next(s for s in steps if s.get('name')==stepname)['env'])
-        self.assertTrue(any(s.get('uses','').startswith('actions/deploy-pages@') for s in steps))
+        self.assertTrue(any(s.get('uses','').startswith('actions/deploy-pages@') for s in w['jobs']['deploy']['steps']))
     def test_hook_loads_without_repository_python_path(self):
         import subprocess,sys,tempfile
         script="from mkdocs.config import load_config; import sys; c=load_config(sys.argv[1]); assert any(h.__file__.endswith('knowledge_bases_publication.py') for h in c['hooks'].values())"

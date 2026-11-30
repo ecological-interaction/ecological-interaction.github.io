@@ -115,7 +115,7 @@ class EIRKBPublicationTests(unittest.TestCase):
             Loader=yaml.BaseLoader,
         )
         self.assertEqual(workflow["on"]["push"]["branches"], ["main"])
-        steps = workflow["jobs"]["deploy"]["steps"]
+        steps = workflow["jobs"]["build"]["steps"]
         source = next(s for s in steps if s["name"] == "Retrieve approved EIRKB commit anonymously")
         self.assertNotIn("uses", source)
         self.assertEqual(source["env"]["EIRKB_COMMIT"], "${{ steps.eirkb.outputs.commit }}")

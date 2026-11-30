@@ -64,7 +64,7 @@ class GISDSPublicationTests(unittest.TestCase):
                 publication.on_files([SimpleNamespace(src_uri=publication.CATALOGUE)], SimpleNamespace())
         workflow = yaml.load((publication.ROOT / ".github/workflows/deploy.yml").read_text(), Loader=yaml.BaseLoader)
         self.assertEqual(workflow["on"]["push"]["branches"], ["main"])
-        steps = workflow["jobs"]["deploy"]["steps"]
+        steps = workflow["jobs"]["build"]["steps"]
         step = next(s for s in steps if s["name"] == "Retrieve approved GISDS commit anonymously")
         self.assertEqual(step["env"]["GIT_CONFIG_GLOBAL"], "/dev/null")
         self.assertEqual(step["env"]["GIT_TERMINAL_PROMPT"], "0")

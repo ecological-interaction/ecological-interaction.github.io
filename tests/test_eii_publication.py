@@ -144,7 +144,7 @@ class EIIPublicationTests(unittest.TestCase):
     def test_workflow_preserves_deployment_and_public_fetch(self):
         workflow=yaml.load((publication.ROOT/'.github/workflows/deploy.yml').read_text(),Loader=yaml.BaseLoader)
         self.assertEqual(workflow['on']['push']['branches'],['main'])
-        steps=workflow['jobs']['deploy']['steps'];step=next(s for s in steps if s['name']=='Retrieve approved EII commit anonymously')
+        steps=workflow['jobs']['build']['steps'];step=next(s for s in steps if s['name']=='Retrieve approved EII commit anonymously')
         self.assertEqual(step['env']['GIT_CONFIG_GLOBAL'],'/dev/null')
         self.assertEqual(step['env']['GIT_TERMINAL_PROMPT'],'0')
         self.assertIn('"credential.helper="',step['run']);self.assertIn('"--depth=1"',step['run'])

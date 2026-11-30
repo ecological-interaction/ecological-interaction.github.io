@@ -138,7 +138,7 @@ class PinnedPublicationTests(unittest.TestCase):
 
     def test_workflow_fetches_exact_commit_anonymously_and_builds_production(self):
         workflow = yaml.safe_load((ROOT / '.github/workflows/deploy.yml').read_text())
-        steps = workflow['jobs']['deploy']['steps']
+        steps = workflow['jobs']['build']['steps']
         step = next(s for s in steps if s.get('name') == 'Retrieve approved Understanding commit anonymously')
         for key in ('GIT_TERMINAL_PROMPT', 'GIT_ASKPASS', 'GIT_CONFIG_NOSYSTEM', 'GIT_CONFIG_GLOBAL'):
             self.assertIn(key, step['env'])

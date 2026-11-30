@@ -58,7 +58,7 @@ class InformationPublicationTests(unittest.TestCase):
     def test_workflow_keeps_eirkb_and_anonymous_information_fetch(self):
         workflow = yaml.load((publication.ROOT / ".github/workflows/deploy.yml").read_text(), Loader=yaml.BaseLoader)
         self.assertEqual(workflow["on"]["push"]["branches"], ["main"])
-        steps = workflow["jobs"]["deploy"]["steps"]
+        steps = workflow["jobs"]["build"]["steps"]
         fetch = next(s for s in steps if s["name"] == "Retrieve approved Information commit anonymously")
         self.assertEqual(fetch["env"]["GIT_CONFIG_GLOBAL"], "/dev/null")
         self.assertEqual(fetch["env"]["GIT_TERMINAL_PROMPT"], "0")
@@ -130,7 +130,7 @@ class InformationPublicationTests(unittest.TestCase):
         self.assertNotIn("information/architecture.md", str(information))
         self.assertNotIn("information/DRM/index.md", str(config["nav"]))
         workflow = yaml.load((publication.ROOT / ".github/workflows/deploy.yml").read_text(), Loader=yaml.BaseLoader)
-        tests = next(s for s in workflow["jobs"]["deploy"]["steps"] if s["name"] == "Test publication import")
+        tests = next(s for s in workflow["jobs"]["build"]["steps"] if s["name"] == "Test publication import")
         self.assertIn("INFORMATION_SOURCE", tests["env"])
 
     def test_clean_build_retires_architecture_and_preserves_drm(self):

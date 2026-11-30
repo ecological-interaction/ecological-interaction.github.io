@@ -70,7 +70,7 @@ class OSDSPublicationTests(unittest.TestCase):
     def test_workflow_preserves_deployment_and_public_fetch(self):
         workflow = yaml.load((publication.ROOT / ".github/workflows/deploy.yml").read_text(), Loader=yaml.BaseLoader)
         self.assertEqual(workflow["on"]["push"]["branches"], ["main"])
-        steps = workflow["jobs"]["deploy"]["steps"]
+        steps = workflow["jobs"]["build"]["steps"]
         step = next(s for s in steps if s["name"] == "Retrieve approved OSDS commit anonymously")
         self.assertEqual(step["env"]["GIT_CONFIG_GLOBAL"], "/dev/null")
         self.assertEqual(step["env"]["GIT_TERMINAL_PROMPT"], "0")
