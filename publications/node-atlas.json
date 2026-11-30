@@ -1,11 +1,11 @@
 {
   "repository": "https://github.com/ecological-interaction/ecological-node-atlas",
-  "commit": "ec6df51206ef954d89558adcd5ae7bdc4ec9480e",
+  "commit": "a35230fe6b7bb0bc7bfcbdd5fd3f21985c5c5169",
   "files": [
     {
       "source": "docs/assets/regional-atlas/ATTRIBUTION.txt",
       "page": "assets/regional-atlas/ATTRIBUTION.txt",
-      "sha256": "4e20d2a66adf5ab0dfb73dde19ea5c76bae0967480d6729fe62f51ebe32c4914"
+      "sha256": "633cfb4f5d78beec3349d77ea1bdc6015240c7987dc33b65ca9eaa35b18ccf06"
     },
     {
       "source": "docs/assets/regional-atlas/atlas.css",
@@ -33,6 +33,31 @@
       "sha256": "0392007534d5974822b15acb1bed2e87d0c8fbd67813903d195c792f6208d610"
     },
     {
+      "source": "docs/assets/regional-atlas/boundaries/rn-0002/DATA-LICENCE.txt",
+      "page": "assets/regional-atlas/boundaries/rn-0002/DATA-LICENCE.txt",
+      "sha256": "fc1d332cbf262612a150bbbf513d1cd7786365dbcd4fc8e1c14333b1668f84a6"
+    },
+    {
+      "source": "docs/assets/regional-atlas/boundaries/rn-0002/boundary_display.geojson",
+      "page": "assets/regional-atlas/boundaries/rn-0002/boundary_display.geojson",
+      "sha256": "746adefd96a097b6017e9f1c1e1ffe6ab4b9ec99a5aa2875af1541dcc36b3527"
+    },
+    {
+      "source": "docs/assets/regional-atlas/boundaries/rn-0002/boundary_silhouette-outline.svg",
+      "page": "assets/regional-atlas/boundaries/rn-0002/boundary_silhouette-outline.svg",
+      "sha256": "7032423cfec1d407a3b7a00da56b5973382299840aef6247b6ae01b14231a60b"
+    },
+    {
+      "source": "docs/assets/regional-atlas/boundaries/rn-0002/boundary_silhouette.svg",
+      "page": "assets/regional-atlas/boundaries/rn-0002/boundary_silhouette.svg",
+      "sha256": "3bf6d8503d750c1ce3d99c58275aba7d2446038714c828b578488d78d06b2d0e"
+    },
+    {
+      "source": "docs/assets/regional-atlas/boundaries/rn-0002/provenance.json",
+      "page": "assets/regional-atlas/boundaries/rn-0002/provenance.json",
+      "sha256": "92dab6c75bbcab4886328423ac16f7da00ff517e2da56c8ca2fe04b52675035f"
+    },
+    {
       "source": "docs/assets/regional-atlas/globe.js",
       "page": "assets/regional-atlas/globe.js",
       "sha256": "3d608caa69247524aa72f0ead91b5f849e9e2e89ba14c0990dce291e0585c977"
@@ -50,7 +75,7 @@
     {
       "source": "docs/assets/regional-atlas/registry.json",
       "page": "assets/regional-atlas/registry.json",
-      "sha256": "c9f06302dd07284ca8259dd72e6c4da46ef163506e7f70083a7e12e0ca5b1633"
+      "sha256": "87459820a15da1843126b8eb46c953e9a0337cc256d4aedd72ce2057784eb1cc"
     },
     {
       "source": "docs/assets/regional-atlas/vendor/LICENSE.txt",
@@ -75,7 +100,7 @@
     {
       "source": "docs/index.md",
       "page": "index.md",
-      "sha256": "4d3481120012944a2699f1a25c8b0cb76274b1205eb3cf0da460291ceb3edbcb"
+      "sha256": "e533715bd7efa44df79fbd7d56257a0602d3f2c24f23f146f52d01e6aac60b52"
     },
     {
       "source": "docs/notebooks/rn-0001/index.md",

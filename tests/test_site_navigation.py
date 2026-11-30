@@ -88,7 +88,7 @@ class SiteNavigationTests(unittest.TestCase):
                   for n in top_list.children if isinstance(n, Element) and n.tag == 'li']
         self.assertEqual(labels, ['Node Atlas', 'About', 'Understanding', 'Information', 'Computation', 'Intelligence', 'Infrastructure', 'Generation'])
         about = Document((self.site / 'about/index.html').read_text()).root
-        self.assertEqual(self.document.all(lambda n: n.tag == 'h1')[0].text(), 'Ecological Node Atlas')
+        self.assertEqual(self.document.all(lambda n: n.tag == 'h1')[0].text(), 'Node Atlas')
         article = about.all(lambda n: n.tag == 'article')[0]
         headings = article.all(lambda n: n.tag == 'h1')
         self.assertEqual(len(headings), 1)
